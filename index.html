@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portakal Jewelry - Taze Takılar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Ana Stiller */
+      body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background-color: #fff8f0; /* Hafif Krem/Portakal Çiçeği */
+        font-family: "Quicksand", sans-serif;
+        color: #5d4037; /* Koyu Kahve/Bronz, yumuşak bir kontrast */
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Arka Plandaki Organik Portakal Dilimi */
+      body::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 400px;
+        height: 400px;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="%23FFD180" opacity="0.1"/><line x1="50" y1="2" x2="50" y2="98" stroke="%23FF8C00" stroke-width="0.5" opacity="0.2"/><line x1="2" y1="50" x2="98" y2="50" stroke="%23FF8C00" stroke-width="0.5" opacity="0.2"/><circle cx="50" cy="50" r="10" fill="%23FFF8F0"/></svg>');
+        background-size: cover;
+        z-index: -1;
+        opacity: 0.5;
+      }
+
+      /* Konteyner */
+      .container {
+        text-align: center;
+        max-width: 600px;
+        padding: 20px;
+        z-index: 1;
+      }
+
+      /* Başlık */
+      .brand-name {
+        font-family: "Pacifico", cursive;
+        font-size: 3.5rem;
+        color: #ff8c00; /* Canlı Portakal */
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .slogan {
+        font-size: 1.2rem;
+        font-weight: 400;
+        margin-top: -10px;
+        margin-bottom: 30px;
+        color: #8d6e63;
+      }
+
+      /* Video Çerçevesi ve Alanı */
+      .video-wrapper {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 30px auto;
+        border-radius: 50%; /* Dairesel */
+        border: 8px solid #ffd180; /* Açık Portakal Çerçeve */
+        box-shadow: 0 10px 20px rgba(255, 140, 0, 0.2);
+        overflow: hidden; /* Videoyu dairesel tutar */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #000; /* Video yüklenirken siyah arka plan */
+      }
+
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Videoyu çerçeveye sığdırır */
+      }
+
+      /* Teşekkür Notu */
+      .thanks-note {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 40px;
+        font-weight: 600;
+      }
+
+      /* Buton Grubu */
+      .button-group {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+
+      /* Genel Buton Stili (Organik Şekil) */
+      .btn {
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Shopier Butonu (Ana Buton) */
+      .btn-shopier {
+        background-color: #ff8c00;
+        color: white;
+        padding: 15px 40px;
+        border-radius: 30px 10px 30px 10px; /* Organik, düzensiz köşeler */
+        box-shadow: 0 5px 15px rgba(255, 140, 0, 0.3);
+        width: 80%;
+        max-width: 300px;
+      }
+
+      .btn-shopier:hover {
+        transform: scale(1.05); /* Hafifçe büyür */
+        box-shadow: 0 8px 20px rgba(255, 140, 0, 0.5);
+      }
+
+      .btn-shopier:hover .btn-text {
+        animation: fluidDrop 0.5s ease; /* Yazı sallanır */
+      }
+
+      /* Sosyal Medya Butonları */
+      .btn-social {
+        background-color: transparent;
+        color: #ff8c00;
+        border: 2px solid #ffd180;
+        padding: 10px 25px;
+        border-radius: 20px;
+        font-size: 1rem;
+        width: 60%;
+        max-width: 200px;
+      }
+
+      .btn-social:hover {
+        background-color: #fff3e0;
+        border-color: #ff8c00;
+      }
+
+      .btn-social i {
+        margin-right: 10px;
+        transition: transform 0.4s ease;
+      }
+
+      .btn-social:hover i {
+        transform: rotate(360deg); /* İkon döner */
+      }
+
+      /* Animasyon Tanımları */
+      @keyframes fluidDrop {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        20% {
+          transform: translateY(-3px);
+        }
+        40% {
+          transform: translateY(2px);
+        }
+        60% {
+          transform: translateY(-1px);
+        }
+        80% {
+          transform: translateY(1px);
+        }
+      }
+
+      /* Alt Detaylar (Yapraklar) */
+      .footer-decor {
+        position: absolute;
+        bottom: 10px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 1.5rem;
+        color: #a1887f;
+        opacity: 0.3;
+        z-index: 0;
+      }
+
+      /* Mobil Uyumluluk */
+      @media (max-width: 480px) {
+        .brand-name {
+          font-size: 2.8rem;
+        }
+        .btn-shopier {
+          width: 90%;
+        }
+        .btn-social {
+          width: 80%;
+        }
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="brand-name">Portakal Jewelry</h1>
+      <p class="slogan">Taze, neşeli ve zarif takılar...</p>
+
+      <div class="video-wrapper">
+        <video autoplay loop muted playsinline>
+          <source
+            src="assets/WhatsApp Video 2026-04-20 at 22.01.21.mp4"
+            type="video/mp4"
+          />
+          Tarayıcınız video etiketini desteklemiyor.
+        </video>
+      </div>
+
+      <p class="thanks-note">
+        Küçük işletmemize verdiğiniz destek için çok teşekkür ederiz! ✨ <br />
+        Sizin için hazırladığımız taze koleksiyonu keşfetmek için aşağıdaki
+        bağlantıları kullanabilirsiniz.
+      </p>
+
+      <div class="button-group">
+        <a
+          href="https://www.shopier.com/portakallijewelry"
+          class="btn btn-shopier"
+          target="_blank"
+        >
+          <span class="btn-text">Dükkanımızı Ziyaret Et 🍊</span>
+        </a>
+
+        <a
+          href="https://www.instagram.com/portakaljewelry?igsh=dTIzdWt5c3ZoZDg5"
+          class="btn btn-social"
+          target="_blank"
+        >
+          <i class="fab fa-instagram"></i> Instagram
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-decor">🍃 🍊 🍃</div>
+  </body>
+</html>
